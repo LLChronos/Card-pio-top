@@ -31,7 +31,7 @@ function App() {
 
   return (
     <div style={styles.container}>
-      <h1 style={styles.titulo}>🍔 Cardápio da Lanchonete</h1>
+      <h1 style={styles.titulo}>🍔 O Cardápio da Lanchonete</h1>
 
       {cardapio.map((item, index) => (
         <div key={index} style={styles.card}>
