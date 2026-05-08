@@ -1,6 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
+import ItemCardapio from "./ItemCardapio";
 
 function App() {
+  const [totalItems, setTotalItems] = useState(0);
+
   const cardapio = [
     {
       nome: "X-Burguer",
@@ -27,20 +30,50 @@ function App() {
       descricao: "Chocolate, morango ou baunilha",
       preco: 16.9,
     },
+    {
+      nome: "Pizza Margherita",
+      descricao: "Massa fina, molho de tomate, queijo e manjericão",
+      preco: 25.0,
+    },
+    {
+      nome: "Salada Caesar",
+      descricao: "Alface romana, croutons, parmesão e molho caesar",
+      preco: 19.5,
+    },
+    {
+      nome: "Sorvete",
+      descricao: "Copo de sorvete de baunilha com calda",
+      preco: 12.0,
+    },
+    {
+      nome: "Café Expresso",
+      descricao: "Café forte e aromático",
+      preco: 5.0,
+    },
+    {
+      nome: "Suco Natural",
+      descricao: "Suco de laranja fresco",
+      preco: 8.5,
+    },
   ];
+
+  const handleAddItem = () => {
+    setTotalItems((prev) => prev + 1);
+  };
 
   return (
     <div style={styles.container}>
+      <p style={styles.totalText}>Total de itens no pedido: {totalItems}</p>
       <h1 style={styles.titulo}>🍔 O Cardápio da Lanchonete</h1>
 
       {cardapio.map((item, index) => (
-        <div key={index} style={styles.card}>
-          <h2>{item.nome}</h2>
-          <p>{item.descricao}</p>
-          <p style={styles.preco}>
-            R$ {item.preco.toFixed(2)}
-          </p>
-        </div>
+        <ItemCardapio
+          key={index}
+          nome={item.nome}
+          descricao={item.descricao}
+          preco={item.preco}
+          onAdd={handleAddItem}
+        />
       ))}
     </div>
   );
@@ -57,18 +90,11 @@ const styles = {
     textAlign: "center",
     color: "#d35400",
   },
-  card: {
-    border: "1px solid #ddd",
-    borderRadius: "10px",
-    padding: "15px",
-    marginBottom: "15px",
-    backgroundColor: "#fff",
-    boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
-  },
-  preco: {
-    fontWeight: "bold",
-    color: "#27ae60",
+  totalText: {
     fontSize: "18px",
+    marginBottom: "10px",
+    fontWeight: "bold",
+    color: "#333",
   },
 };
 
